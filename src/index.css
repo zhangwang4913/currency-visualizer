@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ── Range slider — cross-browser custom track & thumb ── */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 20px;
+  outline: none;
+}
+
+/* Track */
+input[type='range']::-webkit-slider-runnable-track {
+  background: rgba(26, 26, 24, 0.12);
+  border-radius: 2px;
+  height: 3px;
+}
+input[type='range']::-moz-range-track {
+  background: rgba(26, 26, 24, 0.12);
+  border-radius: 2px;
+  height: 3px;
+}
+
+/* Thumb */
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1a1a18;
+  border: 2.5px solid #f7f5f0;
+  box-shadow: 0 0 0 1.5px #1a1a18;
+  margin-top: -7.5px;
+  transition: box-shadow 0.15s ease;
+}
+input[type='range']::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1a1a18;
+  border: 2.5px solid #f7f5f0;
+  box-shadow: 0 0 0 1.5px #1a1a18;
+}
+input[type='range']:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(26, 26, 24, 0.25);
+}
+
+/* ── Smooth chart canvas transition ── */
+canvas {
+  display: block;
+}
